@@ -1,0 +1,101 @@
+<Window x:Class="储能集装箱电池仓数据监测系统.View.MainView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:hc="https://handyorg.com/handycontrol"
+        xmlns:local="clr-namespace:储能集装箱电池仓数据监测系统.View"
+        Title="储能集装箱电池仓数据监测系统" Height="700" Width="1200"
+        WindowStartupLocation="CenterScreen">
+
+    <!-- 整体容器：圆角 + 阴影 + 可拖动 -->
+    <Border Background="#1E1E2E" CornerRadius="12"
+        BorderBrush="#4A4A6A" BorderThickness="1"
+        >
+        <Border.Effect>
+            <DropShadowEffect Color="Black" BlurRadius="30" ShadowDepth="0" Opacity="0.5"/>
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="40"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <StackPanel Orientation="Horizontal">
+                <Button Content="连接" Command="{Binding ConnectCommand}" Style="{StaticResource MenuButton}"/>
+                <Button Content="登录" Command="{Binding LoginCommand}" Style="{StaticResource MenuButton}"/>
+                <Button Content="导出日志" Command="{Binding ExportCommand}" Style="{StaticResource MenuButton}"/>
+            </StackPanel>
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- ========== 左侧导航栏 ========== -->
+                <Border Grid.Column="0" Background="#16162A" CornerRadius="12,0,0,12">
+                    <Grid Margin="0,20,0,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- 系统图标/标题区 -->
+                        <TextBlock Grid.Row="0" Text="⚙ 工控导航"
+                   FontSize="16" FontWeight="Bold"
+                   Foreground="#E0E0FF"
+                   HorizontalAlignment="Center"
+                   Margin="0,10,0,20"/>
+                        <StackPanel Grid.Row="1">
+                            <Button Content="📟 设备信息" Width="150" Height="45" Margin="0"
+                    Background="Transparent" BorderThickness="0"
+                    Foreground="#A0A0CC" FontSize="14" Cursor="Hand"
+                    HorizontalAlignment="Left" Command="{Binding ShowDeviceViewCommand}"/>
+                            <Button  Width="150" Content="⚠ 报警信息" Height="45" Margin="0"
+                    Background="Transparent" BorderThickness="0"
+                    Foreground="#A0A0CC" FontSize="14" Cursor="Hand"
+                    HorizontalAlignment="Left" Command="{Binding ShowAlarmViewCommand}"/>
+                            <Button Width="150" Content="⬇ 参数下发" Height="45" Margin="0"
+                    Background="Transparent" BorderThickness="0"
+                    Foreground="#A0A0CC" FontSize="14" Cursor="Hand"
+                    HorizontalAlignment="Left" Command="{Binding ShowOperationViewCommand}"/>
+                            <Button  Width="150" Content="📋 操作日志" Height="45" Margin="0"
+                    Background="Transparent" BorderThickness="0"
+                    Foreground="#A0A0CC" FontSize="14" Cursor="Hand"
+                    HorizontalAlignment="Left" Command="{Binding ShowLogViewCommand}"/>
+                            <Button  Width="150" Content="🔄 状态机演示" Height="45" Margin="0"
+                    Background="Transparent" BorderThickness="0"
+                    Foreground="#8B5CF6" FontSize="14" Cursor="Hand"
+                    HorizontalAlignment="Left" Command="{Binding ShowStateMachineDemoViewCommand}"/>
+                        </StackPanel>
+                        
+
+                         <!--导航菜单（ListBox 模拟按钮组）--> 
+                        <!--<ListBox SelectedValue="{Binding SelectedItem}" SelectedValuePath="Content" Grid.Row="1"
+                 Background="Transparent" BorderThickness="0"
+                 SelectedIndex="0">
+            <ListBoxItem Height="45" Foreground="#A0A0CC" FontSize="14" Cursor="Hand" Content="📟 设备信息"/>
+            <ListBoxItem x:Name="itemSysParam" Height="45" Foreground="#A0A0CC" FontSize="14" Cursor="Hand" Content="⚙ 系统参数"/>
+        </ListBox>-->
+                         <!--底部版本信息--> 
+                        <TextBlock Grid.Row="2" Text="v1.0.0"
+                   Foreground="#5A5A7A" FontSize="12"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,15"/>
+                    </Grid>
+                </Border>
+
+                <!-- ========== 右侧内容区（留白） ========== -->
+                <ContentControl Content="{Binding ExistView}" Grid.Column="1"
+                Background="#1E1E2E" Margin="0"/>
+
+
+
+            </Grid>
+            
+
+
+        </Grid>
+
+        
+    </Border>
+</Window>

@@ -1,0 +1,23 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>UI_presentation</AssemblyName>
+    <RootNamespace>UI表现层</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.9" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\基础设施层\基础设施层.csproj" />
+    <ProjectReference Include="..\数据模型层\数据模型层.csproj" />
+    <ProjectReference Include="..\设备通信层\设备通信层.csproj" />
+  </ItemGroup>
+
+</Project>

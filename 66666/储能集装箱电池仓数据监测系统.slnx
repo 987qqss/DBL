@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="UI表现层/UI表现层.csproj" Id="44362dbf-6950-44fd-98a5-e09877d4e526" />
+  <Project Path="业务逻辑层/业务逻辑层.csproj" Id="09c8bb74-3846-4522-b1c6-8745612bc6e6" />
+  <Project Path="储能集装箱电池仓数据监测系统/启动入口.csproj" />
+  <Project Path="基础设施层/基础设施层.csproj" Id="1cd2fe19-64c2-4a85-abdd-e85253892f0c" />
+  <Project Path="数据模型层/数据模型层.csproj" Id="d43924e5-4d7c-42bf-882b-af4ea4f4d0c8" />
+  <Project Path="设备通信层/设备通信层.csproj" Id="52ed1b97-17ea-4dc4-99c6-08ac8e74f845" />
+</Solution>

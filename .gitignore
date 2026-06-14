@@ -1,0 +1,34 @@
+# Visual Studio files
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build output
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+*.cache
+*.xml
+
+# NuGet packages
+packages/
+*.nupkg
+
+# Logs
+*.log
+*.txt
+
+# ReSharper
+_ReSharper*/
+*.DotSettings
+
+# Code coverage
+*.coverage
+
+# Temporary files
+*.tmp
+*.bak
